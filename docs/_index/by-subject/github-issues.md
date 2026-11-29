@@ -1,6 +1,6 @@
 <!-- 생성물. 손으로 고치지 않는다 (CLAUDE.md §7) — build-index.py 가 만든다 (hook 자동 · /docs-index). -->
 
-# by-subject / github-issues (20)
+# by-subject / github-issues (22)
 
 topic·type 을 가로지른다 — 세부 주제 검색의 유일한 수단이다.
 
@@ -26,3 +26,5 @@ topic·type 을 가로지른다 — 세부 주제 검색의 유일한 수단이�
 | — | discussion | ops-workflow | done | [tdd-loop 의 바닥과 애플리케이션 AC — 테스트가 약속 대신 구현을 고정하는 기제](../../ops-workflow/discussion/261019_1939_tdd-loop-floor-and-app-ac.md) |
 | — | discussion | ops-workflow | done | [공개 얼굴 — 조직 Overview와 하네스 README의 분담, 공개 전환 점검](../../ops-workflow/discussion/261031_1601_public-face-overview-and-readmes.md) |
 | — | discussion | ops-workflow | done | [조직 Overview — 하네스가 아니라 일의 흐름을 적는다](../../ops-workflow/discussion/261031_1733_overview-workflow-narrative.md) |
+| — | discussion | ops-workflow | done | [개인 프로필에 최근 완료 티켓을 노출한다 — 무엇을 보이고 어떻게 갱신하나](../../ops-workflow/discussion/261129_1618_profile-recent-completed-tickets.md) |
+| — | discussion | ops-workflow | done | [프로필의 최근 완료 티켓 목록 — 어떻게 구현하나](../../ops-workflow/discussion/261129_1631_profile-recent-tickets-implementation.md) |
