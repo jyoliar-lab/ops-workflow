@@ -27,7 +27,7 @@ ops-workflow/
 │   ├── hooks/                      hook 본체
 │   ├── scripts/ · commands/        build-index.py · /docs-index
 │   ├── settings.json               hook 등록 · 권한 · env 플래그 — 모든 세션 공통
-│   └── settings.local.json         PC별 env(KUBECONFIG 등) · 권한 승인
+│   └── settings.local.json         PC별 env(KUBECONFIG · AWS_PROFILE 등) · 권한 승인
 ├── docs/ · tmp/ · workspace/
 └── harness/
     ├── design-partner/
@@ -84,6 +84,8 @@ ops-workflow/
 **코드 읽기.** 코드 저장소는 `workspace/ref/<repo>`(gitignored)의 읽기 전용 로컬 클론으로 읽는다. 목록은 `.claude/ref-repos.txt`가 정의하고, design-partner 하네스의 SessionStart hook(`refresh-refs.py`)가 없으면 clone, 있으면 ff-pull로 최신화한다. 목록에 없는 저장소가 필요하면 파일에 URL을 추가하고 `refresh-refs.py`를 돌린다 — 손 clone 하지 않는다.
 
 **홈랩 Kubernetes 읽기.** `KUBECONFIG`는 루트 `.claude/settings.local.json`의 `env`로 주입된다(모든 하네스가 읽는다). `kubectl`은 전용 ServiceAccount `system:serviceaccount:agents:ops-workflow-agent`로 동작하며, 권한은 클러스터 전역 읽기 전용이다. Secret 값 읽기와 모든 쓰기는 클러스터 RBAC가 거부한다 — hook이 아니라 서버 쪽 구조로 강제되는 경우다.
+
+**AWS 읽기.** `AWS_PROFILE`은 루트 `.claude/settings.local.json`의 `env`로 주입된다(모든 하네스가 읽는다). 값은 agent 전용 IAM user `agent-readonly`의 `aws login` 프로필 이름이다 — 사람 관리자의 프로필을 넣지 않는다. 사람이 `aws login --profile agent-readonly`로 로그인해 둔 동안에만 `aws`가 동작한다. 세션은 최대 12시간이고, 끝나면 다시 로그인한다. `aws logout --profile agent-readonly`로 닫는다. 로컬에 남는 것은 `~/.aws/config`의 프로필(리전과 user ARN)과 만료되는 캐시 자격증명(`~/.aws/login/cache`)뿐이다 — 저장소에는 아무것도 두지 않는다. 권한은 리소스 구성과 비용·사용량의 읽기 전용이다. 비밀 값·저장 데이터 내용의 읽기와 모든 쓰기는 그 user의 IAM 정책이 거부한다 — hook이나 권한 allowlist가 아니라 AWS 쪽에서 강제된다. Cost Explorer API는 요청 한 건마다 0.01달러가 청구된다.
 
 **진단 agent의 경계** (다른 저장소의 자율 agent — 참고)
 
