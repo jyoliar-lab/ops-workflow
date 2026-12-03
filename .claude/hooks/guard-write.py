@@ -8,7 +8,10 @@ Write/Edit/MultiEdit:
   허용 — <git 루트>/**                (이 저장소: docs/ · .claude/ · harness/ · CLAUDE.md
                                        · tmp/ — 초안 인박스(이슈 초안). §6)
   허용 — ~/.claude/projects/<슬러그>/memory/**   (이 저장소의 Claude Code 메모리)
-  거부 — docs/_index/**               (생성물 — 도구만 쓴다. §7. 재생성은 hook 자동)
+  허용 — .claude/write-allow.txt 에 적힌 루트들  (일시 허용 — 사람이 쓰고 지운다. 절대경로를
+         한 줄씩, `#` 줄은 주석. 매 호출 읽히므로 세션 재시작 없이 켜고 끈다)
+  거부 — .claude/write-allow.txt      (agent 가 스스로 경계를 넓히지 못한다 — 사람만 편집)
+  거부 — docs/_index/**             (생성물 — 도구만 쓴다. §7. 재생성은 hook 자동)
   거부 — workspace/**                 (참조 저장소 로컬 클론 — agent 는 **읽고
          인용할 뿐** 고치지 않는다(§6). 코드 변경은 그 저장소의 PR 로, 사람이 한다)
   거부 — 그 외 전부(이 저장소 밖). OS 임시 디렉터리도 밖이다 — 이슈 본문·코멘트 등
@@ -85,6 +88,21 @@ def memory_dir(proj: str) -> str:
     return os.path.join(config, "projects", slug, "memory")
 
 
+def allow_file_path(proj: str) -> str:
+    """일시 허용 목록 — <git 루트>/.claude/write-allow.txt (gitignored · 사람만 편집)."""
+    return os.path.join(proj, ".claude", "write-allow.txt")
+
+
+def temp_allow_roots(proj: str) -> list[str]:
+    """사람이 일시 허용한 루트들. 파일이 없거나 읽지 못하면 허용 없음."""
+    try:
+        with open(allow_file_path(proj), encoding="utf-8") as f:
+            lines: list[str] = [line.strip() for line in f]
+    except OSError:
+        return []
+    return [line for line in lines if line and not line.startswith("#")]
+
+
 def main():
     try:
         data = json.load(sys.stdin)
@@ -130,7 +148,16 @@ def main():
             "변경이 필요하면 티켓으로 남기고, 그 저장소의 PR 로 사람이 한다." % fp
         )
 
+    if norm(fp) == norm(allow_file_path(proj)):
+        out_deny(
+            "일시 허용 목록은 사람만 고친다: %s — agent 가 자기 쓰기 경계를 넓히지 않는다. "
+            "저장소 밖에 써야 하면 어느 경로가 왜 필요한지 사람에게 말한다." % fp
+        )
+
     if under(fp, proj) or under(fp, memory_dir(proj)):
+        allow()
+
+    if any(under(fp, root) for root in temp_allow_roots(proj)):
         allow()
 
     tmp_roots = {tempfile.gettempdir(), "/tmp", "/private/tmp", "/var/folders"}
@@ -142,7 +169,8 @@ def main():
 
     out_deny(
         "쓰기 경계 위반: %s — 이 하네스는 저장소 루트(%s) 안에만 쓴다. "
-        "바깥 저장소는 읽기 전용이다." % (fp, proj)
+        "바깥 저장소는 읽기 전용이다. 밖에 써야 하면 어느 경로가 왜 필요한지 사람에게 말한다 "
+        "— 사람이 .claude/write-allow.txt 에 그 경로를 적으면 일시 허용된다." % (fp, proj)
     )
 
 
