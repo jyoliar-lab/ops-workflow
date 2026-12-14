@@ -1,6 +1,6 @@
 <!-- 생성물. 손으로 고치지 않는다 (CLAUDE.md §7) — build-index.py 가 만든다 (hook 자동 · /docs-index). -->
 
-# by-type / discussion (129)
+# by-type / discussion (134)
 
 | status | goal | topic | subjects | ref-adrs | 문서 |
 |---|---|---|---|---|---|
@@ -103,6 +103,11 @@
 | active | external-homelab-monitoring | homelab | alertmanager, prometheus, cloudflare-tunnel, discord, careerhub, healthchecks-io, better-stack, uptime-kuma | — | [홈랩 바깥의 감시 주체 — 선행 사례와 수신처 조사 (2026-11-06)](../../homelab/discussion/261106_2031_external-watchdog-receivers-survey.md) |
 | done | prod-sync-gate-and-sync-alerts | homelab | argocd, applicationset, argocd-notifications, prometheus | — | [Argo CD의 sync 정책 · 메트릭 · 알림 · ApplicationSet 삭제 동작 — 조사 (2026-11-11)](../../homelab/discussion/261111_1800_argocd-sync-policy-metrics-notifications-survey.md) |
 | active | prod-sync-gate-and-sync-alerts | homelab | argocd, applicationset, careerhub-prod, prometheus, alertmanager, jyoliar-k8s | — | [prod 반영을 사람이 쥐고, 어긋난 Argo CD 앱을 알럿으로 안다](../../homelab/discussion/261111_1801_prod-manual-sync-and-sync-state-alerts.md) |
+| done | alert-design | homelab | alertmanager, prometheus, loki, kube-prometheus-stack | — | [다른 조직은 알럿을 어떻게 설계하나 — 조사 (2026-12-14)](../../homelab/discussion/261214_1558_alert-design-industry-practice-survey.md) |
+| active | alert-design | homelab | alertmanager, prometheus, loki, kube-prometheus-stack, careerhub-public-gateway, cloudflared, oidc-server | — | [알럿 규칙·등급·중복을 어떻게 설계하나](../../homelab/discussion/261214_1559_alert-rules-severity-and-dedup-design.md) |
+| done | alert-design | homelab | alertmanager, prometheus, loki, kube-apiserver, node-exporter | — | [관리 작업과 침입이 같은 신호로 보일 때 어떻게 가르나 — 조사 (2026-12-14)](../../homelab/discussion/261214_1701_admin-work-vs-intrusion-detection-survey.md) |
+| done | alert-design | homelab | falco, falcosidekick, tetragon, tracee, kubearmor, raspberry-pi-5, cri-o, alertmanager | — | [컨테이너 런타임 탐지 도구는 이 클러스터에서 도는가 — 조사 (2026-12-14)](../../homelab/discussion/261214_1714_container-runtime-detection-tools-survey.md) |
+| active | alert-design | homelab | careerhub-public-gateway, oidc-server, cloudflared, api-composer, loki, tempo, node-exporter, cloudtrail | — | [공개 입구 표적 탐색 — 2026-12-13 사건 조사 기록](../../homelab/discussion/261214_1722_public-entry-probing-investigation-record.md) |
 | done | jobsearch-operator-harness | jobsearch-operator | jobsearch-operator, sqlite | — | [지원 현황을 담는 sqlite 스키마 — jobsearch-operator의 첫 구조](../../jobsearch-operator/discussion/261115_1407_application-tracking-sqlite-schema.md) |
 | done | jobsearch-operator-harness | jobsearch-operator | jobsearch-operator, sqlite | — | [jobsearch-operator에서 자주 쓸 기능 — 무엇을 스크립트로 둘 것인가](../../jobsearch-operator/discussion/261115_1430_frequent-operations-as-scripts.md) |
 | active | — | ops-workflow | claude-code-skills | — | [skill 초판 마찰 로그](../../ops-workflow/discussion/260712_1731_skill-friction-log.md) |

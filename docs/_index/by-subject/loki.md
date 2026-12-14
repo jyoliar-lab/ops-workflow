@@ -1,6 +1,6 @@
 <!-- 생성물. 손으로 고치지 않는다 (CLAUDE.md §7) — build-index.py 가 만든다 (hook 자동 · /docs-index). -->
 
-# by-subject / loki (10)
+# by-subject / loki (14)
 
 topic·type 을 가로지른다 — 세부 주제 검색의 유일한 수단이다.
 
@@ -16,3 +16,7 @@ topic·type 을 가로지른다 — 세부 주제 검색의 유일한 수단이�
 | — | discussion | homelab | done | [agent 의 Prometheus·Loki·Tempo 읽기 접근 — 경로 옵션](../../homelab/discussion/260829_1912_agent-observability-read-access-options.md) |
 | — | discussion | homelab | done | [네이티브 관측 API 를 직접 부르면서 read-only 를 구조로 거는 방안](../../homelab/discussion/260829_2038_raw-observability-api-read-only-enforcement.md) |
 | — | discussion | homelab | done | [레거시 공개 전 운영 컴포넌트 전수 취약점 점검 — 조사 (2026-10-29)](../../homelab/discussion/261029_1359_pre-exposure-component-vulnerability-survey.md) |
+| — | discussion | homelab | done | [다른 조직은 알럿을 어떻게 설계하나 — 조사 (2026-12-14)](../../homelab/discussion/261214_1558_alert-design-industry-practice-survey.md) |
+| — | discussion | homelab | active | [알럿 규칙·등급·중복을 어떻게 설계하나](../../homelab/discussion/261214_1559_alert-rules-severity-and-dedup-design.md) |
+| — | discussion | homelab | done | [관리 작업과 침입이 같은 신호로 보일 때 어떻게 가르나 — 조사 (2026-12-14)](../../homelab/discussion/261214_1701_admin-work-vs-intrusion-detection-survey.md) |
+| — | discussion | homelab | active | [공개 입구 표적 탐색 — 2026-12-13 사건 조사 기록](../../homelab/discussion/261214_1722_public-entry-probing-investigation-record.md) |
