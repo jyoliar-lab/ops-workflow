@@ -1,6 +1,6 @@
 <!-- 생성물. 손으로 고치지 않는다 (CLAUDE.md §7) — build-index.py 가 만든다 (hook 자동 · /docs-index). -->
 
-# by-topic / homelab (24)
+# by-topic / homelab (25)
 
 | id | type | status | subjects | 문서 |
 |---|---|---|---|---|
@@ -28,3 +28,4 @@
 | — | discussion | done | alertmanager, prometheus, loki, kube-apiserver, node-exporter | [관리 작업과 침입이 같은 신호로 보일 때 어떻게 가르나 — 조사 (2026-12-14)](../../homelab/discussion/261214_1701_admin-work-vs-intrusion-detection-survey.md) |
 | — | discussion | done | falco, falcosidekick, tetragon, tracee, kubearmor, raspberry-pi-5, cri-o, alertmanager | [컨테이너 런타임 탐지 도구는 이 클러스터에서 도는가 — 조사 (2026-12-14)](../../homelab/discussion/261214_1714_container-runtime-detection-tools-survey.md) |
 | — | discussion | active | careerhub-public-gateway, oidc-server, cloudflared, api-composer, loki, tempo, node-exporter, cloudtrail | [공개 입구 표적 탐색 — 2026-12-13 사건 조사 기록](../../homelab/discussion/261214_1722_public-entry-probing-investigation-record.md) |
+| — | discussion | active | careerhub-public-gateway, oidc-server, api-composer, posting-service, review-service, frontend, careerhub-mongodb, loki, tempo, cloudtrail | [공개 입구 표적 탐색 — 독립 재검증과 그 과정](../../homelab/discussion/261214_1910_public-entry-probing-independent-reverification.md) |

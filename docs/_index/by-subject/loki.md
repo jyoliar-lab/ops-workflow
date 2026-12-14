@@ -1,6 +1,6 @@
 <!-- 생성물. 손으로 고치지 않는다 (CLAUDE.md §7) — build-index.py 가 만든다 (hook 자동 · /docs-index). -->
 
-# by-subject / loki (14)
+# by-subject / loki (15)
 
 topic·type 을 가로지른다 — 세부 주제 검색의 유일한 수단이다.
 
@@ -20,3 +20,4 @@ topic·type 을 가로지른다 — 세부 주제 검색의 유일한 수단이�
 | — | discussion | homelab | active | [알럿 규칙·등급·중복을 어떻게 설계하나](../../homelab/discussion/261214_1559_alert-rules-severity-and-dedup-design.md) |
 | — | discussion | homelab | done | [관리 작업과 침입이 같은 신호로 보일 때 어떻게 가르나 — 조사 (2026-12-14)](../../homelab/discussion/261214_1701_admin-work-vs-intrusion-detection-survey.md) |
 | — | discussion | homelab | active | [공개 입구 표적 탐색 — 2026-12-13 사건 조사 기록](../../homelab/discussion/261214_1722_public-entry-probing-investigation-record.md) |
+| — | discussion | homelab | active | [공개 입구 표적 탐색 — 독립 재검증과 그 과정](../../homelab/discussion/261214_1910_public-entry-probing-independent-reverification.md) |
